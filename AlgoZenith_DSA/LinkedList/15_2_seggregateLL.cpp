@@ -1,0 +1,95 @@
+/*
+
+Problem statement
+You are given the head node of a singly linked list 'head'. Your task is to modify the linked list in such a way that all the even valued nodes appear before the all odd valued node and order of nodes remain the same.
+
+
+
+Example :-
+The given singly linked list is  6 -> 5 -> 3 -> 4 -> 7 -> 1 -> 2 
+
+The modified linked list should have all even values in starting and odd values in the end.
+Detailed explanation ( Input/output format, Notes, Images )
+Sample Input 1
+2 1 3 5 6 4 7 -1
+Sample Output 1
+2 6 4 1 3 5 7
+Explanation of Sample Input 1
+Given singly linked list 2 -> 1 -> 3 -> 5 -> 6 -> 4 -> 7.
+
+Arrange all the even values in the starting and odd values at the end of the linked list.
+
+So ‘2, 6, 4’ must appear in the starting and ‘1, 3, 5, 7’ must appear at the end of linked list 
+
+So return 2 -> 6 -> 4 -> 1 -> 3 -> 5 -> 7
+Sample Input 2
+6 5 4 3 2 1 -1
+Sample Output 2
+6 4 2 5 3 1
+Constraints :-
+1 <= 'N' <= 5000
+0 <= node value <= 10^9  
+
+Where ‘N’ is the number of nodes in the linked list.
+
+Time Limit: 1 sec
+*/
+
+#include<bits/stdc++.h>
+using namespace std;
+
+
+
+  class Node {
+   public:
+ 		int data;
+ 		Node *next;
+ 		Node() : data(0), next(nullptr) {};
+ 		Node(int x) : data(x), next(nullptr) {}
+ 		Node(int x, Node *next) : data(x), next(next) {}
+  };
+ 
+
+Node* segregateEvenOdd(Node* head)
+{
+    // Write your code here
+
+    if(head == NULL || head->next == NULL) return head;
+    
+    Node* evenDummy = new Node(0);  
+    Node* oddDummy = new Node(0);  
+
+    Node* even = evenDummy;
+    Node* odd = oddDummy;
+
+    Node* cur = head;
+
+    while(cur){
+        if(cur ->data %2 ==0){
+            even ->next = cur;
+            even = even->next;
+        }else{
+            odd ->next = cur;
+            odd = odd->next;
+        }
+
+        cur = cur->next;
+    }
+
+    odd->next = NULL;
+    even->next = oddDummy->next;
+
+      Node* newHead = evenDummy->next;
+
+    // Clean up the dummy nodes
+    delete evenDummy;
+    delete oddDummy;
+
+    return newHead;
+
+
+
+     
+   
+}
+ 
